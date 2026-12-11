@@ -2,15 +2,25 @@
 
 # 纯净翻译
 
-![Stars](https://img.shields.io/github/stars/Liu-Bot24/pure-translate?style=flat&label=Stars&cache=1.1.3) ![Forks](https://img.shields.io/github/forks/Liu-Bot24/pure-translate?style=flat&label=Forks&cache=1.1.3) ![Views 14d](https://github-stats.liu-qi.cn/api/badge/Liu-Bot24/pure-translate/views14d.svg?v=4) ![Clones 14d](https://github-stats.liu-qi.cn/api/badge/Liu-Bot24/pure-translate/clones14d.svg?v=4) ![Downloads](https://img.shields.io/github/downloads/Liu-Bot24/pure-translate/total?style=flat&label=Downloads&cache=1.1.3) ![Release](https://img.shields.io/github/v/release/Liu-Bot24/pure-translate?style=flat&label=Release&cache=1.1.3)
+![Release](https://img.shields.io/github/v/release/pei92/pure-translate) ![Downloads](https://img.shields.io/github/downloads/pei92/pure-translate/total)
 
 ![纯净翻译](assets/promotional/pure-translate-1200x510-zh.png)
 
-**[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/nldmjhlkjldmfbmimnmkgiaeefkcndjh)**
+**[下载本分支的 Chrome 或 Edge 扩展](https://github.com/pei92/pure-translate/releases/latest)**
 
 Languages: [简体中文](README.md) · [English](README-en.md)
 
 </div>
+
+## 本分支新增功能
+
+本仓库 fork 自 [Liu-Bot24/pure-translate](https://github.com/Liu-Bot24/pure-translate)。1.2.0 在上游网页翻译功能的基础上新增了以下功能。
+
+- **独立文本翻译页**。点击弹窗右上角的翻译图标，在新标签页输入文字，选择目标语言和翻译服务。
+- **语言交换**。点击 ⇄ 调换原文语言和目标语言。已有译文时，原文和译文也会互换，方便反向翻译。
+- **Azure Translator**。在「设置 → 提供商与模型」中添加 Azure Translator，填写密钥、终结点和资源区域。全局资源可留空区域。
+
+安装时，下载与浏览器对应的 ZIP 并解压，在扩展管理页开启开发人员模式，点击「加载解压缩的扩展」并选择包含 manifest.json 的文件夹。
 
 ## 产品介绍
 
@@ -47,7 +57,6 @@ Chrome 和 Edge 上简洁版的“沉浸式翻译”。不臃肿，只把心思�
 
 - **保留排版**：链接、加粗、斜体、行内代码和小图标都留在原来的位置。
 - **边读边译**：滚动到哪里翻译到哪里，长页面和无限滚动同样流畅。
-- 点击弹窗右上角的翻译图标，可在新标签页输入原文，选择目标语言和翻译服务。
 - **避开视频**：自动识别播放器，全屏时不出现任何浮层。
 - **译文样式**：11 种样式，颜色、大小和 CSS 都能调整。
 - **深浅主题**：跟随系统，也可以手动选择。

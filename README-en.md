@@ -2,15 +2,25 @@
 
 # Pure Translate
 
-![Stars](https://img.shields.io/github/stars/Liu-Bot24/pure-translate?style=flat&label=Stars&cache=1.1.3) ![Forks](https://img.shields.io/github/forks/Liu-Bot24/pure-translate?style=flat&label=Forks&cache=1.1.3) ![Views 14d](https://github-stats.liu-qi.cn/api/badge/Liu-Bot24/pure-translate/views14d.svg?v=4) ![Clones 14d](https://github-stats.liu-qi.cn/api/badge/Liu-Bot24/pure-translate/clones14d.svg?v=4) ![Downloads](https://img.shields.io/github/downloads/Liu-Bot24/pure-translate/total?style=flat&label=Downloads&cache=1.1.3) ![Release](https://img.shields.io/github/v/release/Liu-Bot24/pure-translate?style=flat&label=Release&cache=1.1.3)
+![Release](https://img.shields.io/github/v/release/pei92/pure-translate) ![Downloads](https://img.shields.io/github/downloads/pei92/pure-translate/total)
 
 ![Pure Translate](assets/promotional/pure-translate-1200x510-en.png)
 
-**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/nldmjhlkjldmfbmimnmkgiaeefkcndjh)**
+**[Download this fork for Chrome or Edge](https://github.com/pei92/pure-translate/releases/latest)**
 
 Languages: [简体中文](README.md) · [English](README-en.md)
 
 </div>
+
+## Additions in this fork
+
+This repository is a fork of [Liu-Bot24/pure-translate](https://github.com/Liu-Bot24/pure-translate). Version 1.2.0 adds three features.
+
+- **Text translation in a separate tab.** Click the translation icon in the top-right corner of the popup to enter text and choose a target language and service.
+- **Language swapping.** Click ⇄ to reverse the translation direction. If a translation is ready, the source and translated text switch places too.
+- **Azure Translator.** Add Azure Translator under Settings → Providers & models and enter your key, endpoint and resource region. Global resources can leave the region blank.
+
+To install, extract the ZIP for your browser. In the extensions manager, enable Developer mode, click Load unpacked and select the folder containing manifest.json.
 
 ## About
 
@@ -47,7 +57,6 @@ Free out of the box, with support for your own translation services and models.
 
 - **Layout kept**: links, bold, italics, inline code and small icons stay where they were.
 - **Translated as you read**: long pages and infinite scrolling translate as you scroll.
-- The translation icon at the top right of the popup opens a tab for typing text and choosing a target language and service.
 - **Clear of video**: players are detected, and nothing floats over fullscreen.
 - **Appearance**: 11 styles with adjustable color, size and CSS.
 - **Light and dark themes**: follow the system or choose one.
