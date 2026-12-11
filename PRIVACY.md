@@ -20,7 +20,9 @@ Pure Translate has one purpose: translating web text at your request. The develo
 Text is sent when you translate, or automatically when site or language rules you set apply. Automatic translation is off until you set such a rule. Language detection runs on your device. Requests go directly from your browser to:
 
 - Google ([privacy policy](https://policies.google.com/privacy)) and Microsoft ([privacy statement](https://privacy.microsoft.com/privacystatement)), the built-in services. If one fails, the other may be used.
-- Any service you configure and select: an OpenAI-compatible or Anthropic-compatible API, DeepL, DeepLX, or the models in a pool you create. Testing a service or fetching its model list also sends a request to that service.
+- Any service you configure and select, including Azure Translator, OpenAI-compatible or Anthropic-compatible APIs, DeepL, DeepLX and model pools. Testing a service or fetching its model list also sends a request to that service.
+
+Submitting text in the translation tab sends it to the selected service.
 
 These services also receive ordinary connection information such as your IP address, and handle data under their own terms. Built-in endpoints use HTTPS. An endpoint you enter uses the protocol you enter, so use HTTPS unless it is on your own device or trusted network. There are no other recipients.
 
@@ -60,7 +62,9 @@ Changes will be published on this page with a new effective date. Material chang
 只有你主动翻译，或你设置的网站、语言自动翻译规则生效时才发送文字。设置规则之前不会自动翻译。语言识别在本机完成。请求从你的浏览器直接发给：
 
 - 内置服务 Google（[隐私权政策](https://policies.google.com/privacy)）和微软（[隐私声明](https://privacy.microsoft.com/privacystatement)），其中一个失败时可能改用另一个。
-- 你配置并选用的服务：OpenAI 兼容或 Anthropic 兼容接口、DeepL、DeepLX，或你创建的模型池中的模型。测试服务或获取模型列表时，也会向该服务发送请求。
+- 你配置并选用的服务，包括 Azure Translator、OpenAI 兼容或 Anthropic 兼容接口、DeepL、DeepLX 和模型池。测试服务或获取模型列表时，也会向该服务发送请求。
+
+在文本翻译标签页提交的原文会发送给选定服务。
 
 这些服务还会收到 IP 地址等常规连接信息，并按各自条款处理。内置接口使用 HTTPS。自定义接口沿用你填写的协议，除非位于本机或可信网络，否则请使用 HTTPS。没有其他接收方。
 

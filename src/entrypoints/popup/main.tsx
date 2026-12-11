@@ -137,6 +137,9 @@ function App() {
           <span>{t('纯净翻译')}</span>
         </a>
         <span class="host truncate" title={host}>{host}</span>
+        <a class="btn ghost icon sm" href="/translate.html" target="_blank" rel="noopener" title={t('文本翻译')} aria-label={t('文本翻译')}>
+          <Icon name="translate" />
+        </a>
       </header>
 
       <div class="pop-body">

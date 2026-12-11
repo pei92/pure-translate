@@ -1,0 +1,14 @@
+.text-translator { max-width: 1040px; margin: 6vh auto; padding: 0 24px; }
+.text-translator header { margin-bottom: 20px; }
+.translation-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.translation-panes .card { padding: 20px; margin: 0; }
+.translation-panes label { min-height: 34px; display: flex; align-items: center; }
+.translation-panes textarea, .translation-panes output { min-height: 220px; font: inherit; font-size: 18px; line-height: 1.6; }
+.translation-panes output { white-space: pre-wrap; overflow-wrap: anywhere; }
+.text-translator footer { margin-top: 16px; justify-content: flex-end; }
+.text-translator select { width: auto; max-width: 100%; }
+.text-translator .swap { margin-inline-start: auto; font-size: 20px; }
+@media (max-width: 640px) {
+  .translation-panes { grid-template-columns: 1fr; }
+  .translation-panes textarea, .translation-panes output { min-height: 120px; }
+}

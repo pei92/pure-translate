@@ -41,6 +41,7 @@ const URL_PLACEHOLDERS: Record<AddableKind, Text> = {
   anthropic: '填到 /v1 为止',
   deepl: '填到 /v2 为止',
   deeplx: '服务的完整请求地址',
+  azure: 'Azure Translator 终结点',
 };
 
 function AddProviderDialog({ onCreate, onClose }: { onCreate: (provider: ProviderConfig) => void; onClose: () => void }) {
@@ -48,11 +49,14 @@ function AddProviderDialog({ onCreate, onClose }: { onCreate: (provider: Provide
   const [kind, setKind] = useState<AddableKind>('openai');
   const [baseUrl, setBaseUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
-  const ready = !!name.trim() && !!baseUrl.trim();
+  const [region, setRegion] = useState('');
+  const url = baseUrl.trim() || (kind === 'azure' ? 'https://api.cognitive.microsofttranslator.com' : '');
+  const ready = !!name.trim() && !!url && (kind !== 'azure' || !!apiKey.trim());
   const create = () => {
     if (!ready) return;
     const key = apiKey.trim();
-    onCreate({ ...createProvider({ name: name.trim(), kind, baseUrl: baseUrl.trim() }), apiKeys: key ? [key] : [] });
+    onCreate({ ...createProvider({ name: name.trim(), kind, baseUrl: url }), apiKeys: key ? [key] : [],
+      ...(kind === 'azure' && { azureRegion: region.trim() }) });
   };
   return (
     <Modal
@@ -76,10 +80,10 @@ function AddProviderDialog({ onCreate, onClose }: { onCreate: (provider: Provide
         </label>
         <label>
           <span class="mini-label">{t('接口地址')}</span>
-          <input id="newProviderUrl" class="input" spellcheck={false} placeholder={t(URL_PLACEHOLDERS[kind])} value={baseUrl} onInput={(event) => setBaseUrl(event.currentTarget.value)} />
+          <input id="newProviderUrl" class="input" spellcheck={false} placeholder={kind === 'azure' ? 'https://api.cognitive.microsofttranslator.com' : t(URL_PLACEHOLDERS[kind])} value={baseUrl} onInput={(event) => setBaseUrl(event.currentTarget.value)} />
         </label>
         <label>
-          <span class="mini-label">{t('API Key（不需要时留空）')}</span>
+          <span class="mini-label">{kind === 'azure' ? 'API Key' : t('API Key（不需要时留空）')}</span>
           <input
             id="newProviderKey"
             class="input"
@@ -91,6 +95,10 @@ function AddProviderDialog({ onCreate, onClose }: { onCreate: (provider: Provide
             onKeyDown={(event) => event.key === 'Enter' && create()}
           />
         </label>
+        {kind === 'azure' && <label>
+          <span class="mini-label">{t('Azure 资源区域（全局资源可留空）')}</span>
+          <input class="input" placeholder="eastasia" value={region} onInput={(event) => setRegion(event.currentTarget.value)} />
+        </label>}
       </div>
     </Modal>
   );
@@ -408,6 +416,9 @@ function ProviderEditor({ provider, onChange, onDelete }: { provider: ProviderCo
             <Field label={t('接口地址')} hint={t(URL_PLACEHOLDERS[provider.kind as AddableKind])} block>
               <TextInput id="providerUrl" value={provider.baseUrl} placeholder={t('接口地址')} onCommit={(baseUrl) => onChange({ baseUrl: baseUrl.trim() })} />
             </Field>
+            {provider.kind === 'azure' && <Field label={t('Azure 资源区域（全局资源可留空）')} block>
+              <TextInput value={provider.azureRegion ?? ''} placeholder="eastasia" onCommit={(value) => onChange({ azureRegion: value.trim() })} />
+            </Field>}
             <Field label="API Key" hint={t('只保存在本机浏览器，只发给你填的接口地址。服务不需要时留空。')} block>
               <ApiKeys provider={provider} onChange={onChange} />
             </Field>

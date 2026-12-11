@@ -54,7 +54,8 @@ const FORMAT_REMINDER = '\n\nAn earlier reply was not a JSON array. Reply with O
 
 async function requestItems(chat: ChatFunction, call: ProviderCall, request: TranslateRequest, reminder = '', reminded = false): Promise<string[]> {
   const { texts, target, prompt } = request;
-  const reply = await chat(call, buildSystemPrompt(prompt, target, texts) + reminder, JSON.stringify(texts));
+  const direction = request.source ? `\nThe source language is ${request.source.english}.` : '';
+  const reply = await chat(call, buildSystemPrompt(prompt, target, texts) + direction + reminder, JSON.stringify(texts));
   const result = parseLlmReply(reply, texts.length);
   if (result) return result;
   call.report?.({ failed: 1 });

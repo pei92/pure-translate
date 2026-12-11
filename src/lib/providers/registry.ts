@@ -3,7 +3,7 @@ import { chatAnthropic, imageAnthropic, listAnthropicModels } from './anthropic'
 import { translateDeepl, translateDeeplx } from './deepl';
 import { translateGoogle } from './google';
 import { translateWithChat, type ChatFunction } from './llm';
-import { translateMicrosoft } from './microsoft';
+import { translateAzure, translateMicrosoft } from './microsoft';
 import { chatOpenAi, imageOpenAi, listOpenAiModels } from './openai';
 import { ProviderError, type ImageRequest, type ProviderCall, type TranslateRequest } from './types';
 import { t } from '../i18n';
@@ -16,6 +16,8 @@ function chatFunction(provider: ProviderConfig): ChatFunction | null {
 
 export async function translateBatch(call: ProviderCall, request: TranslateRequest): Promise<string[]> {
   switch (call.provider.kind) {
+    case 'azure':
+      return translateAzure(call, request);
     case 'google':
       return translateGoogle(call, request);
     case 'microsoft':

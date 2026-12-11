@@ -11,6 +11,7 @@ export type BackgroundRequest =
       type: 'translate';
       texts: string[];
       scene: Scene;
+      sourceLang?: string;
       targetLang?: string;
       /** Overrides the engine configured for the scene. */
       engine?: string;

@@ -4,7 +4,7 @@ import { languageForLocale } from './languages';
 import type { ProviderSecret } from './secrets';
 import { DEFAULT_INPUT_SHORTCUT, isShortcut } from './shortcut';
 
-export type ProviderKind = 'google' | 'microsoft' | 'deepl' | 'deeplx' | 'openai' | 'anthropic';
+export type ProviderKind = 'google' | 'microsoft' | 'azure' | 'deepl' | 'deeplx' | 'openai' | 'anthropic';
 export type KeyStrategy = 'failover' | 'roundRobin';
 export type PoolStrategy = 'failover' | 'roundRobin';
 export type Reasoning = '' | 'none' | 'minimal' | 'low' | 'medium' | 'high';
@@ -40,6 +40,7 @@ export interface ModelConfig {
 }
 
 export interface ProviderConfig {
+  azureRegion?: string;
   id: string;
   name: string;
   kind: ProviderKind;
@@ -274,6 +275,7 @@ export const PROVIDER_KIND_LABELS = {
   anthropic: 'Anthropic 兼容',
   deepl: 'DeepL',
   deeplx: 'DeepLX',
+  azure: 'Azure Translator',
 } as const satisfies Record<string, Text>;
 
 /** The free translators and their pool go by the interface's language until they are renamed. */
@@ -291,7 +293,7 @@ export function isLlmProvider(provider: ProviderConfig): boolean {
 }
 
 export function createProvider(fields: Pick<ProviderConfig, 'name' | 'kind' | 'baseUrl'>): ProviderConfig {
-  const isMachine = fields.kind === 'deepl' || fields.kind === 'deeplx';
+  const isMachine = fields.kind === 'deepl' || fields.kind === 'deeplx' || fields.kind === 'azure';
   return {
     ...BASE_PROVIDER,
     ...fields,
@@ -489,7 +491,7 @@ export function normalizeSettings(raw: unknown): Settings {
   }
 
   // A choice 0.5.0 stored; the shortcut is all there is now.
-  const { inputTrigger: _removed, ...current } = value;
+  const { inputTrigger: _removed, videoEngine: _oldVideoEngine, videoSubtitles: _oldVideoSubtitles, ...current } = value;
   value = current;
 
   const stored = (Array.isArray(value.providers) ? value.providers : []).map(normalizeProvider).filter((p) => p !== null);

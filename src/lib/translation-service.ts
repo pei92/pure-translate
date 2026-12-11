@@ -22,6 +22,7 @@ const MAX_ATTEMPTS = 3;
 
 export interface TranslateOptions {
   scene: Scene;
+  sourceLang?: string;
   targetLang?: string;
   engine?: string;
   /** Reading notes prepared for this page. */
@@ -338,7 +339,7 @@ export class TranslationService {
           await this.onEngine(ref, engine.targets, engine.strategy, (engineTarget) =>
             this.onTarget(engineTarget, async (call) => {
               const missing = batchTexts.filter((text) => !found.has(text));
-              const values = await translateBatch(call, { texts: missing, target, prompt, onPartial: keepAnswer });
+              const values = await translateBatch(call, { texts: missing, target, source: resolved.source, prompt, onPartial: keepAnswer });
               missing.forEach((text, i) => keepAnswer(text, values[i]!));
             }, control),
           );
@@ -359,6 +360,7 @@ export class TranslationService {
     // Requests begun before a clear can finish for their callers, using their retired maps.
     const { cache, inflight } = this;
     const target = getLanguage(options.targetLang ?? settings.targetLang);
+    const source = options.sourceLang ? getLanguage(options.sourceLang) : undefined;
     const ref = options.engine || engineForScene(settings, options.scene);
     const engine = resolveEngine(settings, ref);
     const base = await this.promptBase(options, settings, engine.usesPrompt);
@@ -382,7 +384,8 @@ export class TranslationService {
       // The empty third field is part of every key already on disk.
       const terms = termsOf(text).map(({ source, target: translation }) => [source, translation, '']);
       const scope = promptDigest ? `${engine.scope}:${promptDigest}:${terms.length ? digest(JSON.stringify(terms)) : ''}` : engine.scope;
-      return `${scope}\u0000${target.code}\u0000${text}`;
+      const direction = source ? `${source.code}>${target.code}` : target.code;
+      return `${scope}\u0000${direction}\u0000${text}`;
     };
 
     const found = new Map<string, string>();
@@ -401,7 +404,7 @@ export class TranslationService {
     const missing = unseen.filter((text) => !found.has(text));
     // A site may ask for nothing of it to be written to disk; the cache is still read.
     const keep = !settings.noCache;
-    return { target, ref, engine, base, termsOf, keyOf, found, missing, keep, cache, inflight };
+    return { source, target, ref, engine, base, termsOf, keyOf, found, missing, keep, cache, inflight };
   }
 
   /** Texts answered without a request of their own: for the page's count and the usage log. */

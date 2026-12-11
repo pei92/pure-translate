@@ -17,12 +17,14 @@ const FLUSH_MS = 500;
 const RETRY_MS = 5_000;
 
 /** Where a request came from. */
-export type UsageStage = Scene | 'image' | 'context' | 'test';
+// Older usage records can still refer to video translation.
+export type UsageStage = Scene | 'video' | 'image' | 'context' | 'test';
 
 export const STAGE_LABELS: Record<UsageStage, Text> = {
   page: '网页翻译',
   selection: '划词浮窗',
   input: '输入框翻译',
+  video: '视频翻译',
   image: '图片翻译',
   context: '读页面',
   test: '测试^stage',

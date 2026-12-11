@@ -18,7 +18,7 @@ Languages: [简体中文](README.md) · [English](README-en.md)
 
 A lean alternative to Immersive Translate for Chrome and Edge, devoted to the page you're reading.
 
-No video or PDF translation, and no accounts. Free out of the box, and ready for your own models.
+Free out of the box, with support for your own translation services and models.
 
 ## Screenshots
 
@@ -47,6 +47,7 @@ No video or PDF translation, and no accounts. Free out of the box, and ready for
 
 - **Layout kept**: links, bold, italics, inline code and small icons stay where they were.
 - **Translated as you read**: long pages and infinite scrolling translate as you scroll.
+- The translation icon at the top right of the popup opens a tab for typing text and choosing a target language and service.
 - **Clear of video**: players are detected, and nothing floats over fullscreen.
 - **Appearance**: 11 styles with adjustable color, size and CSS.
 - **Light and dark themes**: follow the system or choose one.
@@ -54,7 +55,7 @@ No video or PDF translation, and no accounts. Free out of the box, and ready for
 ### Choose your models
 
 - **Free translation**: Google and Microsoft work with no setup, and one takes over when the other fails.
-- **Many APIs**: OpenAI-compatible, Anthropic-compatible, DeepL and DeepLX.
+- Supports OpenAI-compatible and Anthropic-compatible APIs, DeepL, DeepLX and Azure Translator. In Providers & models, add Azure Translator and enter the resource key, endpoint and region. Global resources can leave the region blank.
 - **Model pools**: failover or round robin across several models.
 - **Several API keys**: can take turns, and a failing key gives way to the next.
 - **A model for each task**: pages, selections, input, images and page reading each use their own.

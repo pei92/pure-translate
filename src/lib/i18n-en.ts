@@ -4,6 +4,17 @@
  * `{name}` is filled in, and `{n:one|other}` picks a word by the number in `n`.
  */
 export const EN = {
+  'Azure Translator': 'Azure Translator',
+  'Azure 资源区域（全局资源可留空）': 'Azure resource region (optional for global resources)',
+  'Azure Translator 终结点': 'Azure Translator endpoint',
+  文本翻译: 'Text translation',
+  视频翻译: 'Video translation',
+  交换语言: 'Swap languages',
+  原文语言: 'Source language',
+  自动检测语言: 'Detect language',
+  输入原文: 'Enter source text',
+  翻译结果: 'Translation result',
+  开始翻译: 'Translate',
   纯净翻译: 'Pure Translate',
 
   // Language

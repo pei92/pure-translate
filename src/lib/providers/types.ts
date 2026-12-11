@@ -46,6 +46,7 @@ export function count(value: unknown): number {
 
 export interface TranslateRequest {
   texts: string[];
+  source?: Language;
   target: Language;
   prompt: PromptInput;
   /** Keep a finished subrequest if one of its siblings fails. */
