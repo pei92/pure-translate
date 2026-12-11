@@ -8,7 +8,7 @@ import { allPrompts, promptName } from '@/lib/prompts';
 import { resolveEngine } from '@/lib/router';
 import { autoTranslatePatch, engineForScene, resolveSettings, scopedPatch, startsByItself } from '@/lib/rules';
 import { DISPLAY_MODE_LABELS, normalizeHost, PARAGRAPH_KEY_LABELS, siteMatches, type DisplayMode, type ParagraphKey } from '@/lib/settings';
-import { AUTHOR_LINK, EngineSelect, Icon, LanguageSelect, Segmented, Select, Switch } from '@/ui/components';
+import { EngineSelect, Icon, LanguageSelect, Segmented, Select, Switch } from '@/ui/components';
 import { useSettings } from '@/ui/hooks';
 import { Key, keyLabel, UNDO_KEY, useBrowserShortcuts } from '@/ui/shortcuts';
 import { labelOptions, t, uiLocale } from '@/lib/i18n';
@@ -132,10 +132,10 @@ function App() {
   return (
     <div class="pop">
       <header class="pop-head">
-        <a class="name" href={AUTHOR_LINK} target="_blank" rel="noopener noreferrer">
+        <div class="name">
           <img src="/icon/48.png" alt="" width="20" height="20" />
           <span>{t('纯净翻译')}</span>
-        </a>
+        </div>
         <span class="host truncate" title={host}>{host}</span>
         <a class="btn ghost icon sm" href="/translate.html" target="_blank" rel="noopener" title={t('文本翻译')} aria-label={t('文本翻译')}>
           <Icon name="translate" />

@@ -13,7 +13,6 @@
   --line: #edeff2;
   --line-strong: #d3d7de;
   --accent: #2563eb;
-  --author: #0b6a8f;
   --accent-fill: #2563eb;
   --accent-soft: #eaf1ff;
   --accent-fg: #ffffff;
@@ -44,7 +43,6 @@
   --line: #282b31;
   --line-strong: #454b55;
   --accent: #8ab0ff;
-  --author: #6fd0ea;
   --accent-fill: #3268d8;
   --accent-soft: #1f2c47;
   --accent-fg: #ffffff;
@@ -76,7 +74,6 @@
     --line: #282b31;
     --line-strong: #454b55;
     --accent: #8ab0ff;
-    --author: #6fd0ea;
     --accent-fill: #3268d8;
     --accent-soft: #1f2c47;
     --accent-fg: #ffffff;
@@ -217,10 +214,7 @@ body.popup { width: 340px; }
 .pop-head { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px; }
 .pop-head img { display: block; }
 .pop-head .name { flex: none; display: flex; align-items: center; gap: 9px; border-radius: 6px; color: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; }
-.pop-head .name:hover { color: var(--accent); text-decoration: none; }
-.pop-head .name:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .pop-head .host { margin-left: auto; min-width: 0; max-width: 170px; color: var(--muted); font-size: 12px; }
-.author-link { flex: none; color: var(--author); font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-underline-offset: 3px; }
 /* When there is more than fits, this scrolls and the foot stays. */
 .pop-body { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 1px 10px 2px; }
 .pop-group { flex: none; display: flex; flex-direction: column; padding: 4px 10px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
@@ -272,7 +266,6 @@ body.popup { width: 340px; }
 .layout { display: flex; min-height: 100vh; }
 .side { position: sticky; top: 0; align-self: flex-start; flex: none; width: 224px; height: 100vh; overflow: auto; padding: 22px 14px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 12px 20px; font-weight: 600; font-size: 16px; }
-.brand-text { display: flex; flex-direction: column; gap: 3px; line-height: 1.2; }
 .nav-group { padding: 18px 12px 6px; font-size: 12px; color: var(--muted); }
 .nav { display: flex; width: 100%; align-items: center; gap: 11px; height: 38px; padding: 0 12px; border: 0; background: none; border-radius: 10px; cursor: pointer; text-align: left; transition: background .15s; }
 .nav svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

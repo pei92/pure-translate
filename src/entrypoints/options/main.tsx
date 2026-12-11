@@ -3,7 +3,6 @@ import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
 import { TRANSLATION_CSS } from '@/content/styles';
-import { AuthorLink } from '@/ui/components';
 import { useSettings, useToastHost } from '@/ui/hooks';
 import { AdvancedPage } from '@/ui/options/advanced';
 import { AppearancePage } from '@/ui/options/appearance';
@@ -94,10 +93,7 @@ function App() {
       <nav class="side" aria-label={t('设置分区')}>
         <div class="brand">
           <img src="/icon/48.png" alt="" width="22" height="22" />
-          <span class="brand-text">
-            {t('纯净翻译')}
-            <AuthorLink />
-          </span>
+          <span>{t('纯净翻译')}</span>
         </div>
         {PAGES.map(({ group, items }) => (
           <div key={group}>

@@ -1505,9 +1505,7 @@ def group_language(env):
     check("英文浏览器: 扩展名是 Pure Translate", options.evaluate("chrome.i18n.getMessage('extName')").startswith("Pure Translate"))
     check("英文浏览器首次使用: 翻译成英文", options.input_value("#targetLang") == "en")
     check("英文浏览器: 工具栏提示是 Pure Translate", options.evaluate("chrome.action.getTitle({})") == "Pure Translate")
-    link = options.locator(".author-link")
-    check("设置页署名: 指向工具页, 在新标签页打开",
-          link.inner_text() == "Created by @liuqi" and link.get_attribute("href") == "https://blog.liu-qi.cn/tools/" and link.get_attribute("target") == "_blank")
+    check("设置页左上角只显示扩展名称", options.locator(".brand").inner_text().strip() == "Pure Translate")
 
     left = {}
     for page_id in options.evaluate("[...document.querySelectorAll('button.nav')].map((el) => el.id.slice(4))"):
@@ -1531,9 +1529,10 @@ def group_language(env):
     popup.wait_for_timeout(700)
     found = HAN.findall(OTHER_SCRIPTS.sub("", shown_text(popup)))
     check("英文弹窗: 没有漏掉的中文", not found and "Show original" in popup.inner_text("#toggle"), str(found))
-    check("弹窗标题: 图标和名称是同一个链接, 排在一行, 没有署名", popup.evaluate("""() => { const a = document.querySelector('.pop-head a.name'),
-        i = a.querySelector('img').getBoundingClientRect(), n = a.querySelector('span').getBoundingClientRect();
-        return !document.querySelector('.author-link') && a.href === 'https://blog.liu-qi.cn/tools/' && a.target === '_blank'
+    check("弹窗标题: 图标和名称排在一行，没有链接或署名", popup.evaluate("""() => {
+        const name = document.querySelector('.pop-head .name'),
+            i = name.querySelector('img').getBoundingClientRect(), n = name.querySelector('span').getBoundingClientRect();
+        return !document.querySelector('.author-link') && !name.closest('a') && !name.querySelector('a')
             && n.left >= i.right && n.top < i.bottom && n.bottom > i.top; }"""))
 
     mark, before = len(requests_log), count(page)

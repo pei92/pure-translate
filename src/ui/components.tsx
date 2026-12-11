@@ -79,16 +79,6 @@ export function Switch(props: { checked: boolean; disabled?: boolean; label?: st
   );
 }
 
-export const AUTHOR_LINK = 'https://blog.liu-qi.cn/tools/';
-
-export function AuthorLink() {
-  return (
-    <a class="author-link" href={AUTHOR_LINK} target="_blank" rel="noopener noreferrer">
-      Created by @liuqi
-    </a>
-  );
-}
-
 export function Segmented<T extends string>(props: { value: T; options: readonly (readonly [T, string])[]; fill?: boolean; onChange: (value: T) => void }) {
   return (
     <div class={`seg${props.fill ? ' fill' : ''}`} role="group">
