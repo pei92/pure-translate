@@ -320,6 +320,16 @@ function App() {
             <p>{t('点“快捷键”可以修改')}</p>
           </div>
         </div>
+        <a
+          class="btn ghost icon sm"
+          href="https://github.com/pei92/pure-translate"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub"
+          aria-label="GitHub"
+        >
+          <Icon name="github" />
+        </a>
         <button
           id="openOptions"
           type="button"

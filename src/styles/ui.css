@@ -244,7 +244,8 @@ body.popup { width: 340px; }
 #inputKey[data-tip]::after { left: -76px; right: auto; }
 .pop-context { flex: none; padding: 0 2px 6px; color: var(--muted); font-size: 12px; }
 .pop-context:focus { white-space: normal; overflow-wrap: anywhere; }
-.pop-foot { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; }
+.pop-foot { position: relative; display: flex; align-items: center; padding: 6px 8px; }
+.pop-shortcuts { margin-right: auto; }
 .pop-foot .btn { color: var(--muted); }
 .pop-foot .btn:hover:not(:disabled) { background: var(--surface-3); color: var(--fg); }
 .pop-keys { position: absolute; z-index: 6; left: 10px; right: 10px; bottom: 100%; padding: 12px 14px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); font-size: 12.5px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s, visibility .12s; }
