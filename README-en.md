@@ -91,4 +91,5 @@ Free out of the box, with support for your own translation services and models.
 
 ## Friends
 
-- [LINUX DO](https://linux.do/) — A community of idealists
+- [Edge Extensions](
+https://microsoftedge.microsoft.com/addons/detail/apleofjoficdecgbbmgbmdeeehaklako)
