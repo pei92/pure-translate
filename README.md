@@ -91,4 +91,5 @@ Chrome 和 Edge 上简洁版的“沉浸式翻译”。不臃肿，只把心思�
 
 ## 友情链接
 
-- [LINUX DO](https://linux.do/) — 新的理想型社区
+- [Edge 拓展商店地址](
+https://microsoftedge.microsoft.com/addons/detail/apleofjoficdecgbbmgbmdeeehaklako)
